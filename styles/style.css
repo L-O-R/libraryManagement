@@ -1,0 +1,234 @@
+:root {
+    --primary-color: #e08a27;
+    /* Subtle blue accent */
+    --gray-light: #000000;
+    --gray-border: #e1e4e8;
+    --button-hover: #1760a0;
+    --font-color: #222;
+    --input-bg: #dddddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: var(--gray-light);
+    color: var(--font-color);
+    min-height: 100vh;
+}
+
+/* Header styles */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border-bottom: 1px solid var(--gray-border);
+    padding: 1rem 2rem;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.main-nav a {
+    color: var(--font-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 0.3rem;
+    transition: color 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color: var(--primary-color);
+    outline: none;
+}
+
+/* Hamburger styles */
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none;
+    cursor: pointer;
+    width: 2rem;
+    height: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    display: block;
+    background: var(--primary-color);
+    height: 3px;
+    width: 25px;
+    border-radius: 2px;
+    position: relative;
+    transition: 0.25s;
+}
+
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+    content: '';
+    position: absolute;
+}
+
+.nav-toggle-label span::before {
+    top: -8px;
+}
+
+.nav-toggle-label span::after {
+    bottom: -8px;
+}
+
+/* Responsive header */
+@media (max-width: 800px) {
+    .site-header {
+        flex-wrap: wrap;
+        padding: 1rem 1.2rem;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #fff;
+        border-bottom: 1px solid var(--gray-border);
+        display: none;
+        z-index: 10;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 1.2rem;
+        padding: 1.5rem 0;
+    }
+
+    .nav-toggle:checked+.main-nav {
+        display: block;
+    }
+
+    .nav-toggle-label {
+        display: flex;
+        margin-left: auto;
+    }
+
+    /* Animate hamburger */
+    .nav-toggle:checked+.main-nav+.nav-toggle-label span {
+        background: transparent;
+    }
+
+    .nav-toggle:checked+.main-nav+.nav-toggle-label span::before {
+        top: 0;
+        transform: rotate(45deg);
+    }
+
+    .nav-toggle:checked+.main-nav+.nav-toggle-label span::after {
+        bottom: 0;
+        transform: rotate(-45deg);
+    }
+
+    .main-nav ul {
+        align-items: flex-start;
+    }
+}
+
+/* Main section */
+main {
+    max-width: 480px;
+    margin: 2.5rem auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    padding: 2rem 2.5rem;
+}
+
+.form-section h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.book-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--font-color);
+    margin-bottom: 0.1rem;
+}
+
+.book-form input {
+    font-size: 1rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 5px;
+    border: 1px solid var(--gray-border);
+    background: var(--input-bg);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.book-form input:focus {
+    border-color: var(--primary-color);
+}
+
+.submit-btn {
+    margin-top: 0.5rem;
+    background: var(--primary-color);
+    color: #fff;
+    font-size: 1.07rem;
+    font-weight: 600;
+    padding: 0.75rem 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 2px rgba(39, 131, 224, 0.06);
+    letter-spacing: 0.03em;
+}
+
+.submit-btn:hover,
+.submit-btn:focus {
+    background: var(--button-hover);
+    box-shadow: 0 2px 8px rgba(39, 131, 224, 0.13);
+    outline: none;
+}
+
+/* Responsive form */
+@media (max-width: 600px) {
+    main {
+        padding: 1.2rem 0.7rem;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
