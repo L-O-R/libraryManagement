@@ -38,6 +38,7 @@ class Library {
     // } else {
     // It's a brand new book for our library! Add it to our 'books' array.
     this.books.push(bookObjectToAdd);
+
     console.log(
       `"${bookObjectToAdd.title}" has been successfully added to the ${this.name} library!`
     );

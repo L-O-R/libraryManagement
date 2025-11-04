@@ -7,9 +7,12 @@ let MyLib = new Library("General");
 
 console.log(MyLib);
 
-form.addEventListener("submit", addBook);
+MyLib.books =
+  JSON.parse(localStorage.getItem("bookList")) || [];
 
-function addBook(event) {
+form.addEventListener("submit", fetchData);
+
+function fetchData(event) {
   event.preventDefault();
   console.log(event);
   let bookTitle = event.target[0].value;
@@ -29,4 +32,15 @@ function addBook(event) {
   );
 
   MyLib.addBook(book1);
+  localStorage.setItem(
+    "bookList",
+    JSON.stringify(MyLib.books)
+  );
+
+  for (let data of event.target) {
+    // console.log(data);
+    data.value = "";
+  }
+
+  // bookTitle = "";
 }
