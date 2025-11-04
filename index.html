@@ -2,10 +2,12 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Book Submission Form</title>
-    <link rel="stylesheet" href="./styles/style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Library</title>
+    <link rel="stylesheet" href="./styles/style.css">
+
+
 </head>
 
 <body>
@@ -14,10 +16,8 @@
         <input type="checkbox" id="nav-toggle" class="nav-toggle" />
         <nav class="main-nav">
             <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Books</a></li>
-                <li><a href="#">Add Book</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="./">Home</a></li>
+                <li><a href="./add_book.html">Add Book</a></li>
             </ul>
         </nav>
         <label for="nav-toggle" class="nav-toggle-label" aria-label="Menu">
@@ -26,41 +26,13 @@
     </header>
 
     <main>
-        <section class="form-section">
-            <h1>Add a New Book</h1>
-            <form class="book-form" autocomplete="on" id="add_book_form">
-                <div class="form-group">
-                    <label for="title">Book Title</label>
-                    <input type="text" id="title" name="title" placeholder="Enter book title" required />
-                </div>
-                <div class="form-group">
-                    <label for="author">Book Author</label>
-                    <input type="text" id="author" name="author" placeholder="Enter author name" required />
-                </div>
-                <div class="form-group">
-                    <label for="year">Publish Year</label>
-                    <input type="number" id="year" name="year" placeholder="e.g. 2025" min="0" max="2100" required />
-                </div>
-                <div class="form-group">
-                    <label for="quantity">Quantity</label>
-                    <input type="number" id="quantity" name="quantity" placeholder="e.g. 10" min="1" required />
-                </div>
-                <div class="form-group">
-                    <label for="genre">Genre</label>
-                    <input type="text" id="genre" name="genre" placeholder="e.g. Fiction, Non-fiction" required />
-                </div>
-                <div class="form-group">
-                    <label for="isbn">ISBN</label>
-                    <input type="text" id="isbn" name="isbn" placeholder="Enter ISBN" required />
-                </div>
-                <button type="submit" class="submit-btn">Submit</button>
-            </form>
+        <section>
+            <h1>Books We Have</h1>
+            <div id="root"></div>
         </section>
-
-
-        <div id="root"></div>
     </main>
-    <script src="./script/app.js" type="module"></script>
+
+    <script src="./script/book_list.js"></script>
 </body>
 
 </html>
